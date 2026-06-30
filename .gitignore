@@ -1,0 +1,5 @@
+# SKiDL / KiCad MCP-plugin run artifacts
+skidl.erc
+skidl.log
+*.erc
+*.log
