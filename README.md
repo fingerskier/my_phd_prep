@@ -67,7 +67,7 @@ Two subagents back the adversarial workflows: `examiner` (committee-style oral q
 ## How to use this repo
 
 1. Create your own workspace from this template — see [`WORKSPACE_SETUP.md`](WORKSPACE_SETUP.md).
-2. Start with [`milestones/roadmap.md`](milestones/roadmap.md).
+2. Start with [`milestones/roadmap.md`](milestones/roadmap.md) and the [`curriculum guide and gap map`](curriculum/README.md).
 3. Complete the diagnostic in [`assessments/diagnostic.md`](assessments/diagnostic.md).
 4. Work through core modules in [`curriculum/core/`](curriculum/core/).
 5. In Phase 2, pick advanced modules from [`curriculum/advanced/`](curriculum/advanced/) and a track from [`curriculum/specializations/`](curriculum/specializations/).
@@ -81,8 +81,10 @@ Your workspace is a copy of this template, with this repo tracked as the `upstre
 
 ```bash
 git remote add upstream https://github.com/fingerskier/CSAI_PhD.git
+git remote set-url --push upstream DISABLE    # block accidental pushes to the template
 git config --global merge.ours.driver true   # activate the merge=ours rules in .gitattributes
 git config --global pull.rebase false        # see the warning below
+git config --get merge.ours.driver           # verify: prints "true" (per-machine, not in the repo)
 ```
 
 When upstream publishes new modules, templates, or resources, pull them in with a merge:
@@ -91,6 +93,8 @@ When upstream publishes new modules, templates, or resources, pull them in with 
 git fetch upstream
 git merge upstream/main
 ```
+
+> **First sync only:** a template copy starts from a fresh history, so your first merge fails with `refusing to merge unrelated histories`. Run it once as `git merge upstream/main --allow-unrelated-histories`; subsequent syncs use the plain command above.
 
 The `merge=ours` rules in `.gitattributes` keep your filled-in work in `research/`, `milestones/`, and `assessments/` from being clobbered if upstream touches the same paths.
 
